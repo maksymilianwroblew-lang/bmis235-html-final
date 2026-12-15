@@ -127,7 +127,7 @@ tasks and `mustUse: ['FUNCTIONNAME']` to require a specific function. Then run `
 
 ## Credits
 
-Created by **[Your Name]** as the final project for **[Course name / number]**, [Semester Year].
+Created by **Maks W** as the final project for **BMIS235**.
 Built with plain HTML, CSS and JavaScript, using no frameworks or external libraries.
 
 Licensed under the MIT License. See [LICENSE](LICENSE).
