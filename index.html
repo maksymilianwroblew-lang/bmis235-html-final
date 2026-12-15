@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Basics Lab</title>
+  <meta name="claude:search" content="An interactive Excel tutorial with ten lessons, from cell references to IF, SUMIF and VLOOKUP. Learners type real formulas into a practice spreadsheet grid and get instant, explained feedback. Green, Excel-inspired layout with a lesson sidebar, formula bar and progress bar, like an online coding course for spreadsheets.">
+  <meta name="description" content="Learn Excel formulas by doing: hands-on lessons with a practice spreadsheet that checks your work and explains mistakes.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">fx</span>
+      <div>
+        <h1>Excel Basics Lab</h1>
+        <p class="tagline">Learn spreadsheet formulas by writing them</p>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="progress-text">0 of 0 steps</span></div>
+      <div class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav aria-label="Lessons">
+        <h2 class="side-heading">Lessons</h2>
+        <ol id="lesson-list" class="lesson-list"></ol>
+      </nav>
+
+      <details class="cheatsheet">
+        <summary>Formula cheat sheet</summary>
+        <dl>
+          <dt><code>=A1+B1</code></dt><dd>Add two cells</dd>
+          <dt><code>=SUM(A1:A9)</code></dt><dd>Total a range</dd>
+          <dt><code>=AVERAGE(A1:A9)</code></dt><dd>Mean of a range</dd>
+          <dt><code>=MIN / MAX</code></dt><dd>Smallest / largest</dd>
+          <dt><code>=COUNT / COUNTA</code></dt><dd>Count numbers / non-empty cells</dd>
+          <dt><code>$A$1</code></dt><dd>Locked (absolute) reference</dd>
+          <dt><code>=IF(test, yes, no)</code></dt><dd>Choose a result based on a test</dd>
+          <dt><code>=COUNTIF(rng, crit)</code></dt><dd>Count matching cells</dd>
+          <dt><code>=SUMIF(rng, crit, sum_rng)</code></dt><dd>Total matching rows</dd>
+          <dt><code>=VLOOKUP(val, tbl, col, FALSE)</code></dt><dd>Find a value in a table</dd>
+          <dt><code>=ROUND(x, 2)</code></dt><dd>Round to 2 decimals</dd>
+        </dl>
+      </details>
+
+      <button type="button" class="link-btn" id="reset-btn">Reset my progress</button>
+    </aside>
+
+    <main id="main">
+      <div class="lesson-head">
+        <p class="eyebrow" id="lesson-eyebrow">Lesson 1</p>
+        <h2 id="lesson-title">Loading…</h2>
+      </div>
+
+      <article class="concept" id="concept"></article>
+
+      <section class="workspace" aria-labelledby="task-heading">
+        <div class="task-card">
+          <div class="task-top">
+            <h3 id="task-heading">Your turn</h3>
+            <ol class="steps" id="steps" aria-label="Steps in this lesson"></ol>
+          </div>
+          <p id="task-prompt" class="task-prompt"></p>
+        </div>
+
+        <div class="formula-bar">
+          <label class="name-box" id="name-box" for="formula-input" title="Target cell">B5</label>
+          <span class="fx" aria-hidden="true">fx</span>
+          <input id="formula-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="Type a formula, e.g. =B2+B3" aria-describedby="preview">
+          <button type="button" class="btn primary" id="check-btn">Check</button>
+        </div>
+        <div class="bar-meta">
+          <span id="preview" class="preview" aria-live="polite"></span>
+          <span class="actions">
+            <button type="button" class="link-btn" id="hint-btn">Hint</button>
+            <button type="button" class="link-btn" id="answer-btn">Show answer</button>
+          </span>
+        </div>
+
+        <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="grid-wrap">
+          <table class="grid" id="grid" aria-label="Practice spreadsheet"></table>
+        </div>
+        <p class="inspector" id="inspector">Click any cell to see what's inside it. While typing a formula, click or drag across cells to insert references.</p>
+      </section>
+
+      <div class="lesson-nav">
+        <button type="button" class="btn" id="prev-btn">← Previous lesson</button>
+        <button type="button" class="btn" id="next-btn">Next lesson →</button>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    Excel Basics Lab · a BMIS final project · Practice here, then try the same formulas in real Excel or Google Sheets.
+  </footer>
+
+  <script src="js/formula.js"></script>
+  <script src="js/checker.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
